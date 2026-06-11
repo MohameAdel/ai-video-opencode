@@ -24,7 +24,7 @@ const nextConfig = {
       beforeFiles: [
         {
           source: "/home/:path*",
-          destination: "https://flux-cuts.vercel.app/home/:path*",
+          destination: "https://flux-cuts.vercel.app/:path*",
         },
       ],
     };
