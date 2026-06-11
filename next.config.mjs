@@ -13,12 +13,7 @@ const nextConfig = {
       },
       {
         source: "/HOME",
-        destination: "/home/",
-        permanent: false,
-      },
-      {
-        source: "/home",
-        destination: "/home/",
+        destination: "/home",
         permanent: false,
       },
     ];
