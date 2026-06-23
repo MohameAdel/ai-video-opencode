@@ -24,6 +24,13 @@ const VIDEOS = [
   { id: 7, title: "Product Reveal", style: "Reveal", youtubeId: "vhpQ1SZ1_Ys" },
   { id: 8, title: "Viral Short", style: "Viral", youtubeId: "UY3vFH5UMT0" },
   { id: 9, title: "Trendy Ad", style: "Trendy", youtubeId: "o4mbDm45Xyw" },
+  { id: 10, title: "Short Ad", style: "Short", youtubeId: "JHryTYSrxt0" },
+  { id: 11, title: "Short Ad", style: "Short", youtubeId: "yFPArDEjEsM" },
+  { id: 12, title: "Short Ad", style: "Short", youtubeId: "_9SBqh48Lcw" },
+  { id: 13, title: "Short Ad", style: "Short", youtubeId: "Bqz6Aq-F89I" },
+  { id: 14, title: "Short Ad", style: "Short", youtubeId: "5fVPi70ZvBU" },
+  { id: 15, title: "Short Ad", style: "Short", youtubeId: "fX4s8_RhL1g" },
+  { id: 16, title: "Short Ad", style: "Short", youtubeId: "OfyuDHfW6Sw" },
 ];
 
 function LogoMarquee() {
