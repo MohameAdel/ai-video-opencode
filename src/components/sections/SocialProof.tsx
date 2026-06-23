@@ -48,6 +48,7 @@ function LogoMarquee() {
             <img
               src={brand.logo}
               alt={brand.name}
+              loading="lazy"
               className="h-14 w-auto max-w-[80px] object-contain transition-all duration-500 group-hover:scale-105"
             />
           </div>
@@ -79,6 +80,7 @@ function VideoCard({
         <img
           src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
           alt={video.title}
+          loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
             (e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
@@ -257,19 +259,25 @@ export function SocialProof() {
           const el = counterRef.current;
           if (!el) return;
 
-          let count = 0;
+          let startTimestamp: number | null = null;
           const target = 100;
           const duration = 1500;
-          const step = target / (duration / 16);
 
-          const timer = setInterval(() => {
-            count += step;
-            if (count >= target) {
-              count = target;
-              clearInterval(timer);
+          const step = (timestamp: number) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const currentCount = progress * target;
+            
+            el.textContent = Math.floor(currentCount).toString() + "+";
+            
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = target.toString() + "+";
             }
-            el.textContent = Math.floor(count).toString() + "+";
-          }, 16);
+          };
+          
+          requestAnimationFrame(step);
         }
       },
       { threshold: 0.5 }

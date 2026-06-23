@@ -27,20 +27,26 @@ function AnimatedCounter({
           const el = counterRef.current;
           if (!el) return;
 
-          let count = 0;
+          let startTimestamp: number | null = null;
           const target = value;
           const duration = 1500;
-          const step = target / (duration / 16);
           const isDecimal = value % 1 !== 0;
 
-          const timer = setInterval(() => {
-            count += step;
-            if (count >= target) {
-              count = target;
-              clearInterval(timer);
+          const step = (timestamp: number) => {
+            if (!startTimestamp) startTimestamp = timestamp;
+            const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+            const currentCount = progress * target;
+            
+            el.textContent = (isDecimal ? currentCount.toFixed(1) : Math.floor(currentCount).toString()) + suffix;
+            
+            if (progress < 1) {
+              requestAnimationFrame(step);
+            } else {
+              el.textContent = (isDecimal ? target.toFixed(1) : target.toString()) + suffix;
             }
-            el.textContent = (isDecimal ? count.toFixed(1) : Math.floor(count).toString()) + suffix;
-          }, 16);
+          };
+          
+          requestAnimationFrame(step);
         }
       },
       { threshold: 0.5 }

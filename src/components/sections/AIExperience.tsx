@@ -92,10 +92,10 @@ function CustomizableSolutionsIllustration() {
 }
 
 const STEPS = [
-  { number: "01", title: "Talking Product Ads", desc: "Give your product a voice that sells.", icon: <img src="/media/icon4.png" alt="UGC" className="w-24 h-24 object-contain" /> },
-  { number: "02", title: "AI-Generated Characters", desc: "High-end digital humans for your brand.", icon: <img src="/media/icon3.png" alt="UGC" className="w-24 h-24 object-contain" /> },
-  { number: "03", title: "Animation & Storytelling", desc: "Turn features into compelling stories.", icon: <img src="/media/icon2.png" alt="UGC" className="w-24 h-24 object-contain" /> },
-  { number: "04", title: "UGC-Style Creatives", desc: "Raw, authentic content that converts fast.", icon: <img src="/media/icon1.png" alt="UGC" className="w-24 h-24 object-contain" /> }
+  { number: "01", title: "Talking Product Ads", desc: "Give your product a voice that sells.", icon: <img src="/media/icon4.png" alt="UGC" loading="lazy" className="w-24 h-24 object-contain" /> },
+  { number: "02", title: "AI-Generated Characters", desc: "High-end digital humans for your brand.", icon: <img src="/media/icon3.png" alt="UGC" loading="lazy" className="w-24 h-24 object-contain" /> },
+  { number: "03", title: "Animation & Storytelling", desc: "Turn features into compelling stories.", icon: <img src="/media/icon2.png" alt="UGC" loading="lazy" className="w-24 h-24 object-contain" /> },
+  { number: "04", title: "UGC-Style Creatives", desc: "Raw, authentic content that converts fast.", icon: <img src="/media/icon1.png" alt="UGC" loading="lazy" className="w-24 h-24 object-contain" /> }
 ];
 
 const containerVariants = {
