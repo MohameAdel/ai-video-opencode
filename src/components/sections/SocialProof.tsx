@@ -362,7 +362,11 @@ export function SocialProof() {
         </div>
 
         {/* Video Grid - Tablet & Desktop - horizontal scroll row with navigation */}
-        <div className="mt-16 hidden sm:block relative">
+        <div 
+          className="mt-16 hidden sm:block relative"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
           <button
             onClick={scrollLeft}
             className="absolute left-0 top-1/2 -translate-y-1/2 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-black/60 text-white/70 backdrop-blur-sm transition-colors hover:text-white hover:border-[#03fb80]/30 hover:bg-black/80"
