@@ -18,9 +18,9 @@ const VIDEOS = [
   { id: 10, title: "Short Ad", style: "Short", youtubeId: "JHryTYSrxt0" },
   { id: 13, title: "Short Ad", style: "Short", youtubeId: "Bqz6Aq-F89I" },
   { id: 11, title: "Short Ad", style: "Short", youtubeId: "yFPArDEjEsM" },
+  { id: 15, title: "Short Ad", style: "Short", youtubeId: "fX4s8_RhL1g" },
   { id: 12, title: "Short Ad", style: "Short", youtubeId: "_9SBqh48Lcw" },
   { id: 14, title: "Short Ad", style: "Short", youtubeId: "5fVPi70ZvBU" },
-  { id: 15, title: "Short Ad", style: "Short", youtubeId: "fX4s8_RhL1g" },
   { id: 16, title: "Short Ad", style: "Short", youtubeId: "OfyuDHfW6Sw" },
   { id: 1, title: "Animation Story", style: "Animated", youtubeId: "leclcnjnbBY" },
   { id: 2, title: "Animation Story", style: "UGC", youtubeId: "_7_PYT9S7LI" },
@@ -152,7 +152,7 @@ function Lightbox({
         <div className="relative aspect-[9/16] w-full sm:aspect-video">
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1`}
+            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&mute=1`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
