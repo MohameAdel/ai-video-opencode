@@ -14,7 +14,14 @@ const BRANDS = [
   { name: "VOGARA", logo: "/brands/image8.jpeg" },
 ];
 
-const VIDEOS = [
+const VIDEOS: Array<{
+  id: number;
+  title: string;
+  style: string;
+  youtubeId?: string;
+  driveId?: string;
+  thumbnail?: string;
+}> = [
   { id: 10, title: "Short Ad", style: "Short", youtubeId: "JHryTYSrxt0" },
   { id: 13, title: "Short Ad", style: "Short", youtubeId: "Bqz6Aq-F89I" },
   { id: 11, title: "Short Ad", style: "Short", youtubeId: "yFPArDEjEsM" },
@@ -22,6 +29,14 @@ const VIDEOS = [
   { id: 12, title: "Short Ad", style: "Short", youtubeId: "_9SBqh48Lcw" },
   { id: 14, title: "Short Ad", style: "Short", youtubeId: "5fVPi70ZvBU" },
   { id: 16, title: "Short Ad", style: "Short", youtubeId: "OfyuDHfW6Sw" },
+  { id: 17, title: "Drive Ad", style: "Drive", driveId: "16l1WyNPGVO5vn3JCpL6QG5KUjH4KTBPq" },
+  { id: 18, title: "Drive Ad", style: "Drive", driveId: "12ofxup9eoX6856VUqB7jdhU7h0rrAibM" },
+  { id: 19, title: "Drive Ad", style: "Drive", driveId: "13mrUll6ZZfOZO104zUviO2sICsrdLSzC" },
+  { id: 20, title: "Drive Ad", style: "Drive", driveId: "1ulHxQxVrL8hPS1U4UJBlMgFQm_NmG8-l" },
+  { id: 21, title: "Drive Ad", style: "Drive", driveId: "1lxbyMR8hFLKlmhSm01EdCvIOH4qUnZ4k" },
+  { id: 22, title: "Drive Ad", style: "Drive", driveId: "1gzfZjmz5nBsn1WHhANBqv6sLjb0O2RqY" },
+  { id: 23, title: "Drive Ad", style: "Drive", driveId: "1Ezn9GD2Xr8sBuRxIT9BqV_2oTlBwjeSM" },
+  { id: 24, title: "Drive Ad", style: "Drive", driveId: "1eIUF3pTg5otTGI67-yKj_g3LfU_MXyui" },
   { id: 1, title: "Animation Story", style: "Animated", youtubeId: "leclcnjnbBY" },
   { id: 2, title: "Animation Story", style: "UGC", youtubeId: "_7_PYT9S7LI" },
   { id: 3, title: "AI Cinematic Ad", style: "Cinematic", youtubeId: "j4RujPM7E3o" },
@@ -78,12 +93,14 @@ function VideoCard({
     >
       <div className="relative aspect-[9/16] overflow-hidden rounded-xl border border-white/[0.06] bg-[#1a1a1a] transition-all duration-300 sm:aspect-[3/4] lg:aspect-[3/4] group-hover:scale-[1.02]">
         <img
-          src={`https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg`}
+          src={video.youtubeId ? `https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg` : (video.thumbnail || `https://drive.google.com/thumbnail?id=${video.driveId}&sz=w800`)}
           alt={video.title}
           loading="lazy"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
-            (e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+            if (video.youtubeId) {
+              (e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+            }
           }}
         />
 
@@ -154,7 +171,7 @@ function Lightbox({
         <div className="relative aspect-[9/16] w-full sm:aspect-video">
           <iframe
             className="absolute inset-0 h-full w-full"
-            src={`https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&mute=1`}
+            src={video.youtubeId ? `https://www.youtube.com/embed/${video.youtubeId}?autoplay=1&mute=1` : `https://drive.google.com/file/d/${video.driveId}/preview`}
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
