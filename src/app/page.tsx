@@ -1,15 +1,18 @@
+import dynamic from "next/dynamic";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
-import { SocialProof } from "@/components/sections/SocialProof";
-import { ClientFeedback } from "@/components/sections/ClientFeedback";
-import { Styles } from "@/components/sections/Styles";
-import { AIExperience } from "@/components/sections/AIExperience";
-import { Performance } from "@/components/sections/Performance";
-import { GrowthSolutions } from "@/components/sections/GrowthSolutions";
-import { FAQs } from "@/components/sections/FAQs";
-import { Testimonials } from "@/components/sections/Testimonials";
-import PricingSection from "@/components/ui/pricing-section";
+
+// Defer loading heavy below-the-fold components
+const SocialProof = dynamic(() => import("@/components/sections/SocialProof").then(mod => mod.SocialProof));
+const ClientFeedback = dynamic(() => import("@/components/sections/ClientFeedback").then(mod => mod.ClientFeedback));
+const GrowthSolutions = dynamic(() => import("@/components/sections/GrowthSolutions").then(mod => mod.GrowthSolutions));
+const PricingSection = dynamic(() => import("@/components/ui/pricing-section"));
+const AIExperience = dynamic(() => import("@/components/sections/AIExperience").then(mod => mod.AIExperience));
+const Styles = dynamic(() => import("@/components/sections/Styles").then(mod => mod.Styles));
+const Performance = dynamic(() => import("@/components/sections/Performance").then(mod => mod.Performance));
+const FAQs = dynamic(() => import("@/components/sections/FAQs").then(mod => mod.FAQs));
+const Testimonials = dynamic(() => import("@/components/sections/Testimonials").then(mod => mod.Testimonials));
+const Footer = dynamic(() => import("@/components/layout/Footer").then(mod => mod.Footer));
 
 export default function Home() {
   return (

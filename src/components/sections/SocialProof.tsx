@@ -29,14 +29,14 @@ const VIDEOS: Array<{
   { id: 12, title: "Short Ad", style: "Short", youtubeId: "_9SBqh48Lcw" },
   { id: 14, title: "Short Ad", style: "Short", youtubeId: "5fVPi70ZvBU" },
   { id: 16, title: "Short Ad", style: "Short", youtubeId: "OfyuDHfW6Sw" },
-  { id: 17, title: "Drive Ad", style: "Drive", driveId: "16l1WyNPGVO5vn3JCpL6QG5KUjH4KTBPq" },
-  { id: 18, title: "Drive Ad", style: "Drive", driveId: "12ofxup9eoX6856VUqB7jdhU7h0rrAibM" },
-  { id: 19, title: "Drive Ad", style: "Drive", driveId: "13mrUll6ZZfOZO104zUviO2sICsrdLSzC" },
-  { id: 20, title: "Drive Ad", style: "Drive", driveId: "1ulHxQxVrL8hPS1U4UJBlMgFQm_NmG8-l" },
-  { id: 21, title: "Drive Ad", style: "Drive", driveId: "1lxbyMR8hFLKlmhSm01EdCvIOH4qUnZ4k" },
-  { id: 22, title: "Drive Ad", style: "Drive", driveId: "1gzfZjmz5nBsn1WHhANBqv6sLjb0O2RqY" },
-  { id: 23, title: "Drive Ad", style: "Drive", driveId: "1Ezn9GD2Xr8sBuRxIT9BqV_2oTlBwjeSM" },
-  { id: 24, title: "Drive Ad", style: "Drive", driveId: "1eIUF3pTg5otTGI67-yKj_g3LfU_MXyui" },
+  { id: 17, title: "Perfume Promo", style: "Perfume", driveId: "16l1WyNPGVO5vn3JCpL6QG5KUjH4KTBPq" },
+  { id: 18, title: "Product Showcase", style: "Showcase", driveId: "12ofxup9eoX6856VUqB7jdhU7h0rrAibM" },
+  { id: 19, title: "Brand Story", style: "Story", driveId: "13mrUll6ZZfOZO104zUviO2sICsrdLSzC" },
+  { id: 20, title: "Creative UGC", style: "UGC", driveId: "1ulHxQxVrL8hPS1U4UJBlMgFQm_NmG8-l" },
+  { id: 21, title: "Cinematic Reveal", style: "Cinematic", driveId: "1lxbyMR8hFLKlmhSm01EdCvIOH4qUnZ4k" },
+  { id: 22, title: "Dynamic Ad", style: "Dynamic", driveId: "1gzfZjmz5nBsn1WHhANBqv6sLjb0O2RqY" },
+  { id: 23, title: "Digital Campaign", style: "Campaign", driveId: "1Ezn9GD2Xr8sBuRxIT9BqV_2oTlBwjeSM" },
+  { id: 24, title: "Visual Showcase", style: "Visual", driveId: "1eIUF3pTg5otTGI67-yKj_g3LfU_MXyui" },
   { id: 1, title: "Animation Story", style: "Animated", youtubeId: "leclcnjnbBY" },
   { id: 2, title: "Animation Story", style: "UGC", youtubeId: "_7_PYT9S7LI" },
   { id: 3, title: "AI Cinematic Ad", style: "Cinematic", youtubeId: "j4RujPM7E3o" },
@@ -49,12 +49,26 @@ const VIDEOS: Array<{
 ];
 
 function LogoMarquee() {
+  const [isVisible, setIsVisible] = useState(false);
+  const marqueeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible(entry.isIntersecting);
+      },
+      { threshold: 0 }
+    );
+    if (marqueeRef.current) observer.observe(marqueeRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="relative mt-16 overflow-hidden">
+    <div ref={marqueeRef} className="relative mt-16 overflow-hidden">
       <div className="pointer-events-none absolute left-0 top-0 z-10 h-full w-12 bg-gradient-to-r from-[#000000] to-transparent" />
       <div className="pointer-events-none absolute right-0 top-0 z-10 h-full w-12 bg-gradient-to-l from-[#000000] to-transparent" />
 
-      <div className="flex animate-marquee gap-6 py-10">
+      <div className={`flex gap-6 py-10 ${isVisible ? 'animate-marquee' : ''}`} style={{ animationPlayState: isVisible ? 'running' : 'paused' }}>
         {[...BRANDS, ...BRANDS].map((brand, i) => (
           <div
             key={i}

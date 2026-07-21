@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import { motion } from "motion/react";
 
 import { GlowingArrow } from "@/components/ui/GlowingArrow";
@@ -8,16 +8,42 @@ import { NeonArrowSequence } from "@/components/ui/NeonArrowSequence";
 
 export function Hero() {
   const scrollRef = useRef<HTMLButtonElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (videoRef.current) {
+            if (entry.isIntersecting) {
+              videoRef.current.play().catch(() => {});
+            } else {
+              videoRef.current.pause();
+            }
+          }
+        });
+      },
+      { threshold: 0 }
+    );
+
+    if (videoRef.current) {
+      observer.observe(videoRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section id="hero" className="relative flex min-h-[100vh] md:min-h-screen flex-col items-center justify-start overflow-hidden bg-black pt-16 pb-8 md:pt-0 md:pb-0 md:justify-center">
       {/* Full Screen Video Background */}
       <video
+        ref={videoRef}
         className="pointer-events-none absolute inset-0 w-full h-full bg-black object-cover"
         autoPlay
         loop
         muted
         playsInline
+        preload="metadata"
       >
         <source src="/media/999.mp4" type="video/mp4" />
       </video>
