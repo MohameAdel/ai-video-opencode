@@ -22,6 +22,15 @@ const VIDEOS: Array<{
   driveId?: string;
   thumbnail?: string;
 }> = [
+  { id: 25, title: "Marine Industrial Film", style: "Cinematic", driveId: "1nCZjVolcDL1aDd70AIzAbw3REaedMcSm" },
+  { id: 26, title: "Hima's Farm Cashew Ad", style: "Product", driveId: "1dk4U-1PZUHu4Oc0s1USmsuYr9SxeFJi3" },
+  { id: 27, title: "Hima's Farm 3D Story", style: "3D", driveId: "1Tzl-FkIcO1CttWFdj-iGX_tbZi4ZL_XV" },
+  { id: 28, title: "Fioro 3D Mascot Ad", style: "3D", driveId: "11v9pcPbKLgUqPW3EyD4sVbA697TkZFaO" },
+  { id: 29, title: "Hima's Farm Honey Showcase", style: "Commercial", driveId: "1ppABcGABBhmQbS8VjUAVreQDrKc07eTF" },
+  { id: 30, title: "Almond Blossom Ad", style: "Visual", driveId: "1Jq6lz8mg_mAbwOi9QSxiCtuiLZhoTCqB" },
+  { id: 31, title: "Moheeb Cinematic Teaser", style: "Cinematic", driveId: "1DO7CelkyZjVR3rfBPUd2fQFdxUPwORlG" },
+  { id: 32, title: "Featured Brand Ad", style: "Campaign", driveId: "1vmK_VY2l6WyCUiwY8A8TIIxxrU1NamRL" },
+  { id: 33, title: "Sneakers Product Showcase", style: "UGC", driveId: "1vL3mZFc5ZQ9Pi5ie_JElX9DpUHE_uJ0w" },
   { id: 10, title: "Short Ad", style: "Short", youtubeId: "JHryTYSrxt0" },
   { id: 13, title: "Short Ad", style: "Short", youtubeId: "Bqz6Aq-F89I" },
   { id: 11, title: "Short Ad", style: "Short", youtubeId: "yFPArDEjEsM" },
