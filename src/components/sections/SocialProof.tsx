@@ -22,7 +22,6 @@ const VIDEOS: Array<{
   driveId?: string;
   thumbnail?: string;
 }> = [
-  { id: 25, title: "Marine Industrial Film", style: "Cinematic", driveId: "1nCZjVolcDL1aDd70AIzAbw3REaedMcSm" },
   { id: 26, title: "Hima's Farm Cashew Ad", style: "Product", driveId: "1dk4U-1PZUHu4Oc0s1USmsuYr9SxeFJi3" },
   { id: 27, title: "Hima's Farm 3D Story", style: "3D", driveId: "1Tzl-FkIcO1CttWFdj-iGX_tbZi4ZL_XV" },
   { id: 28, title: "Fioro 3D Mascot Ad", style: "3D", driveId: "11v9pcPbKLgUqPW3EyD4sVbA697TkZFaO" },
@@ -55,6 +54,7 @@ const VIDEOS: Array<{
   { id: 7, title: "Product Reveal", style: "Reveal", youtubeId: "vhpQ1SZ1_Ys" },
   { id: 8, title: "Viral Short", style: "Viral", youtubeId: "UY3vFH5UMT0" },
   { id: 9, title: "Trendy Ad", style: "Trendy", youtubeId: "o4mbDm45Xyw" },
+  { id: 25, title: "Marine Industrial Film", style: "Cinematic", driveId: "1nCZjVolcDL1aDd70AIzAbw3REaedMcSm" },
 ];
 
 function LogoMarquee() {
@@ -119,10 +119,18 @@ function VideoCard({
           src={video.youtubeId ? `https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg` : (video.thumbnail || `https://drive.google.com/thumbnail?id=${video.driveId}&sz=w800`)}
           alt={video.title}
           loading="lazy"
+          referrerPolicy="no-referrer"
           className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
-            if (video.youtubeId) {
-              (e.target as HTMLImageElement).src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+            const img = e.target as HTMLImageElement;
+            if (video.youtubeId && !img.dataset.fallback) {
+              img.dataset.fallback = "1";
+              img.src = `https://img.youtube.com/vi/${video.youtubeId}/hqdefault.jpg`;
+            } else if (video.driveId && !img.dataset.fallback) {
+              img.dataset.fallback = "1";
+              img.src = `https://lh3.googleusercontent.com/d/${video.driveId}=w800`;
+            } else {
+              img.style.display = "none";
             }
           }}
         />
